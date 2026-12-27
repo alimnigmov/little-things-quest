@@ -1,0 +1,15 @@
+__pycache__/
+private/
+results/*.json
+test_results/*.json
+.tools/
+*.log
+.test-artifacts/
+.codex-attachments/
+.env
+.env.*
+!.env.example
+dist/
+site-preview/
+*.zip
+*.exe

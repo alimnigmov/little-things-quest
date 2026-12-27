@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'">
+  <meta name="theme-color" content="#f8f4ed"><title>Little Things — страница владельца</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css"><script src="./config.js" defer></script><script src="./backend.js" defer></script><script src="./admin.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="admin-shell">
+    <header class="site-header"><a class="brand" href="./"><img src="./favicon.svg" width="32" height="32" alt=""><span>little things<span class="brand-period">.</span></span></a><span class="local-only header-note">доступ только владельцу</span><button class="back-button" id="logout" hidden>Выйти</button></header>
+    <main>
+      <div class="admin-heading"><div><h1>Маленькие истории.</h1><p>Приглашения, ответы и всё, что нужно для твоего квиза.</p></div><a id="test-link" class="btn btn-secondary" href="./?test=1" target="_blank" rel="noopener noreferrer">Пройти тестовый квиз <span aria-hidden="true">↗</span></a></div>
+      <div id="owner-error" class="inline-error owner-error" role="alert" hidden></div>
+      <section class="admin-card" id="login-card"><h2>Это твоя тихая комната.</h2><p id="login-help">Войди в аккаунт владельца, чтобы открыть ответы и приглашения. Посетителям эти данные недоступны.</p><form id="login-form"><label for="owner-email">Почта владельца</label><input id="owner-email" class="text-field" type="email" autocomplete="username" required><label for="owner-password">Пароль</label><input id="owner-password" class="text-field" type="password" autocomplete="current-password" required><p><button id="login-submit" type="submit" class="btn btn-primary">Войти</button></p></form></section>
+      <div id="owner-content" hidden><div class="admin-grid">
+        <section class="admin-card"><h2>Пригласить в маленький квест</h2><p>Одна ссылка — одно завершённое прохождение. Обновление страницы и перерывы разрешены: приглашение используется только при отправке.</p><button class="btn btn-primary" id="create-link">Создать одноразовую ссылку <span aria-hidden="true">＋</span></button><div id="new-link-output" class="output-link" hidden><input class="text-field" id="new-link" readonly aria-label="Новая одноразовая ссылка"><button class="btn btn-secondary" id="copy-new">Копировать</button></div><p class="admin-notice">Отправляй ссылку только тому, для кого она предназначена. Доступ к ответам по ней получить нельзя.</p></section>
+        <section class="admin-card"><h2>Твой квест в сети</h2><p id="access-status">Проверяем состояние…</p><p>Сайт размещён на GitHub Pages, отправленные ответы — в Supabase. Ноутбук можно выключить.</p><button id="toggle-access" class="btn btn-secondary">Отключить приём ответов</button><p class="admin-notice">Отключение запрещает новые прохождения и отправку на сервере. Уже сохранённые истории останутся у тебя.</p></section>
+      </div>
+      <h2 class="admin-section-title">Твои приглашения <span id="links-count"></span></h2><div id="links-list" class="admin-list"></div>
+      <h2 class="admin-section-title">Собранные истории <span id="results-count"></span></h2>
+      <div class="admin-filters"><button class="filter-button" data-mode="real" aria-pressed="true">Настоящие</button><button class="filter-button" data-mode="test" aria-pressed="false">Тестовые</button><button class="filter-button admin-refresh" id="refresh">Обновить</button></div>
+      <div id="results-list" class="admin-list"></div><section id="result-details" class="result-details" hidden aria-label="Ответы выбранного прохождения"></section>
+      <p class="admin-notice">Настоящие и тестовые истории хранятся в Supabase отдельно по режиму. Каждую можно скачать в JSON. Незавершённые ответы остаются только в браузере посетителя. Для продолжения нужен тот же браузер, устройство и адрес сайта. Страница обновляется каждые 15 секунд.</p>
+      </div>
+    </main>
+  </div><div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
